@@ -170,8 +170,12 @@ export default function HeroCarousel({ hero }) {
         <video ref={slotARef} src={ssrSrc} {...slotProps(0)} />
         <video ref={slotBRef} {...slotProps(1)} />
 
-        {/* Dark overlay so the logo reads over every clip */}
-        <div className="absolute inset-0 bg-black/40 pointer-events-none" />
+        {/* Dark overlay so the logo reads over every clip. Needs an explicit
+            z-index: the slots carry zIndex 1/2, and a positive z-index paints
+            above a z-auto sibling whatever the DOM order, so without this the
+            overlay never showed. Heavier on phones: a portrait crop of the
+            16:9 video shows only its bright centre column. */}
+        <div className="absolute inset-0 z-[3] bg-black/30 md:bg-black/20 pointer-events-none" />
       </section>
 
       {/* Branded loading screen on its own background, above everything, until
