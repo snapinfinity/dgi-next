@@ -2,8 +2,7 @@ import Image from "next/image";
 
 const PHOTO = "/images/vision-reality.webp";
 
-// Static split: the left half in black and white (the vision), the right in
-// colour (the built reality), with a dark centre wash so the text reads.
+// The photo full width in colour, with a dark centre wash so the text reads.
 export default function CreativeSection() {
   return (
     <section className="relative h-[60vh] min-h-[420px] md:h-[70vh] w-full overflow-hidden">
@@ -15,22 +14,6 @@ export default function CreativeSection() {
         quality={90}
         className="object-cover object-center"
       />
-      {/* Black and white copy of the same photo, clipped to the left half */}
-      <div className="absolute inset-0" style={{ clipPath: "inset(0 50% 0 0)" }}>
-        <Image
-          src={PHOTO}
-          alt=""
-          aria-hidden
-          fill
-          sizes="100vw"
-          quality={90}
-          className="object-cover object-center"
-          style={{ filter: "grayscale(1) contrast(1.1)" }}
-        />
-      </div>
-
-      <div className="absolute inset-y-0 left-1/2 w-px bg-white/70" />
-
       {/* The photo is bright: darken it evenly, and more behind the text */}
       <div className="absolute inset-0 bg-black/45" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.45),transparent_65%)]" />
