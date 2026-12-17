@@ -1,8 +1,13 @@
 import HomeClient from "./HomeClient";
 import { getHeroSources } from "@/lib/hero";
+import { getProcessImages } from "@/lib/home";
 
-// Revalidated by the hero fetch itself (60s), so a dashboard upload appears
+// Revalidated by the fetches themselves (60s), so a dashboard upload appears
 // without a rebuild.
 export default async function Home() {
-  return <HomeClient hero={await getHeroSources()} />;
+  const [hero, processImages] = await Promise.all([
+    getHeroSources(),
+    getProcessImages(),
+  ]);
+  return <HomeClient hero={hero} processImages={processImages} />;
 }

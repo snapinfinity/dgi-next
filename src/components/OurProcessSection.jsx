@@ -8,7 +8,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function OurProcessSection() {
+// `images` comes from the dashboard via the server. Defaults keep the
+// section working on its own, and cover a slot nobody has uploaded yet.
+export default function OurProcessSection({ images } = {}) {
+  const design = images?.design || "/images/hero/hero-2.webp";
+  const build = images?.build || "/images/hero/hero-5.webp";
   const sectionRef  = useRef(null);
   const headingRef  = useRef(null);
   const leftRef     = useRef(null);
@@ -97,7 +101,7 @@ export default function OurProcessSection() {
           className="relative h-[45vh] md:h-auto md:flex-1 overflow-hidden group cursor-default"
         >
           <Image
-            src="/images/hero/hero-2.webp"
+            src={design}
             alt="Design"
             fill
             sizes="(max-width: 767px) 100vw, 50vw"
@@ -129,7 +133,7 @@ export default function OurProcessSection() {
           className="relative h-[45vh] md:h-auto md:flex-1 overflow-hidden group cursor-default"
         >
           <Image
-            src="/images/hero/hero-5.webp"
+            src={build}
             alt="Build"
             fill
             sizes="(max-width: 767px) 100vw, 50vw"

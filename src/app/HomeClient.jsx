@@ -19,7 +19,7 @@ import SubscribeModal from "@/components/SubscribeModal";
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
-export default function HomeClient({ hero }) {
+export default function HomeClient({ hero, processImages }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isNavLogoVisible, setIsNavLogoVisible] = useState(false);
   const [isSubscribeOpen, setSubscribeOpen] = useState(false);
@@ -149,7 +149,7 @@ export default function HomeClient({ hero }) {
             <CreativeSection />
 
             {/* Our Process */}
-            <OurProcessSection />
+            <OurProcessSection images={processImages} />
 
             {/* Trust Strip */}
             <TrustStrip />
